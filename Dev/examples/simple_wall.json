@@ -1,0 +1,75 @@
+{
+  "materials": {
+    "lime_sand_brick": {
+      "name": "Lime sand brick example",
+      "density_kg_m3": 1800,
+      "heat_capacity_j_kgk": 850,
+      "conductivity_w_mk": 0.8,
+      "mu": 15,
+      "porosity_m3_m3": 0.28,
+      "sorption": [
+        {"rh": 0.5, "water_content_kg_m3": 8},
+        {"rh": 0.8, "water_content_kg_m3": 18},
+        {"rh": 0.95, "water_content_kg_m3": 45}
+      ]
+    },
+    "mineral_wool": {
+      "name": "Mineral wool example",
+      "density_kg_m3": 35,
+      "heat_capacity_j_kgk": 840,
+      "conductivity_w_mk": 0.037,
+      "mu": 1.3,
+      "porosity_m3_m3": 0.95,
+      "sorption": [
+        {"rh": 0.5, "water_content_kg_m3": 0.05},
+        {"rh": 0.8, "water_content_kg_m3": 0.2},
+        {"rh": 0.95, "water_content_kg_m3": 1.0}
+      ]
+    }
+  },
+  "assembly": {
+    "layers": [
+      {"name": "outer_brick", "material": "lime_sand_brick", "thickness_m": 0.115, "cells": 4},
+      {"name": "insulation", "material": "mineral_wool", "thickness_m": 0.14, "cells": 5},
+      {"name": "inner_brick", "material": "lime_sand_brick", "thickness_m": 0.115, "cells": 4}
+    ],
+    "monitor_positions_m": [0.115, 0.255]
+  },
+  "climate": {
+    "hours": 168,
+    "exterior": {
+      "series": [
+        {"hour": 0, "temp_c": 20, "rh": 0.5},
+        {"hour": 22, "temp_c": -5, "rh": 1.0}
+      ]
+    },
+    "interior": {"temp_c": 21, "rh": 0.45}
+  },
+  "orientation": {
+    "azimuth_deg": 270,
+    "inclination_deg": 90,
+    "solar_reduction": 0.8
+  },
+  "surface": {
+    "sky_temperature_offset_k": -6,
+    "exterior": {
+      "heat_transfer_w_m2k": 19,
+      "vapor_transfer_s_m": 0.0,
+      "shortwave_absorptivity": 0.4,
+      "longwave_emissivity": 0.9,
+      "rain_absorption": 0.0,
+      "explicit_radiation": true
+    },
+    "interior": {
+      "heat_transfer_w_m2k": 8,
+      "vapor_transfer_s_m": 0.0
+    }
+  },
+  "simulation": {
+    "hours": 168,
+    "timestep_s": 3600,
+    "initial_mode": "steady_glaser",
+    "initial_temp_c": 20,
+    "initial_rh": 0.8
+  }
+}
